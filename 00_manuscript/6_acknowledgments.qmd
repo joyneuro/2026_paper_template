@@ -1,0 +1,34 @@
+<!-- =====================================================
+  致谢 / 基金 / 利益冲突 / 数据共享声明
+  =====================================================
+  以下为常见条目，根据实际情况修改和补充。
+===================================================== -->
+
+## Acknowledgments
+
+### Funding/Support
+<!-- 填写基金信息，包括基金名称和项目编号 -->
+This work was supported by [funder name, grant number XXXXXX].
+
+### Conflict of Interest Disclosures
+<!-- 利益冲突声明，如果没有冲突则保留以下内容 -->
+The authors declare no conflicts of interest.
+
+### Data Sharing Statement
+<!-- 
+  数据共享声明
+  - ABCD 数据：数据通过 NDA (National Institute of Mental Health Data Archive) 公开发布
+    https://abcdstudy.org/scientists/data-sharing/
+  - UKB 数据：数据通过 UK Biobank Access Management System 向研究人员开放
+    https://www.ukbiobank.ac.uk/enable-your-research/apply-for-access
+  
+  如果使用自己的代码，上传到 GitHub 仓库
+-->
+All data and code supporting this study are publicly available. 
+
+- **ABCD data**: Data are available through the NIMH Data Archive (NDA) at
+  https://nda.nih.gov/abcd (access requires approved data use certification).
+- **UK Biobank data**: Data are available via the UK Biobank Access Management System
+  at https://www.ukbiobank.ac.uk/enable-your-research/apply-for-access.
+- **Custom code**: Analysis pipelines are available on GitHub at
+  https://github.com/your-username/your-repo-name.

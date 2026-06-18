@@ -1,0 +1,71 @@
+<!-- =====================================================
+  引言（Introduction）写作指引
+  =====================================================
+  结构：通常3-5段
+  提示：每段主题明确、逻辑递进，最后一段明确提出研究目的和假设。
+  
+  ABCD 数据常见切入点：
+  - 青少年脑发育与认知/行为的关系
+  - 早期生活因素（屏幕时间、睡眠、膳食）对神经发育的影响
+  - 家庭/社会因素在青少年健康中的作用
+  - ABCD 优势：大样本（n≈11,800）、多中心（21个）、多模态脑影像、
+    纵向追踪设计，涵盖多种环境/行为/认知/心理健康测量
+  
+  UKB 数据常见切入点：
+  - 中老年人群的慢性病（心血管、代谢、神经退行、肿瘤等）危险因素
+  - 遗传-环境交互作用
+  - 影像表型（脑/心脏/腹部MRI）与暴露因素的关联
+  - UKB 优势：超大规模（n≈500,000）、影像子队列（n≈50,000）、
+    长期随访、丰富的遗传/表型/健康记录数据
+  
+  写作建议：
+  - 第1段：研究背景与流行病学负担（引用大范围数据/元分析）
+  - 第2段：当前研究现状（已有证据 A→B）
+  - 第3段：知识缺口（Gap，已有研究的不足/矛盾之处）
+  - 第4段（可选）：本研究基于ABCD/UKB的优势
+  - 第5段：明确的研究目的和假设
+===================================================== -->
+
+---
+bibliography: references.bib
+---
+
+## Introduction
+
+<!-- 
+  第1段：研究背景（2-4句）
+  介绍核心问题的流行病学意义和社会负担
+  引用关键数据：全球/区域患病率、发病率、经济负担等
+-->
+Obesity is an escalating global public health challenge, closely linked to elevated risks of cardiovascular disease, type 2 diabetes, several cancers and all-cause mortality [@ref1; @ref2]. <!-- 替换为你的领域背景引用 -->
+
+<!-- 
+  第2段：已有研究进展（3-5句）
+  总结已有哪些研究证据支持了某种关联
+  按逻辑组织：先总述后分述
+-->
+
+<!-- 
+  第3段：知识缺口（2-4句）
+  明确指出：
+  - 哪些问题尚未解决？
+  - 存在哪些矛盾结论？
+  - 哪些方法学局限阻碍了因果推断？（横断面/小样本/单维度测量等）
+-->
+
+<!-- 
+  第4段：本研究优势（2-3句）
+  结合ABCD/UKB数据的独特优势说明为什么能填补上述缺口
+  例如：
+  - "Here, leveraging the ABCD Study's unique combination of multimodal neuroimaging
+     and comprehensive behavioral phenotyping in a large sample of 11,800+ adolescents..."
+  - "To address these gaps, we used data from the UK Biobank imaging enhancement cohort
+     (n ≈ 50,000) to systematically examine the association between..."
+-->
+
+<!-- 
+  第5段：研究目的与假设（2-3句）
+  清晰列出研究目标（可以用Our objectives were to: 1) ... 2) ... 3) ...）
+  如果适用，提出具体假设
+-->
+

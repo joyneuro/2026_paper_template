@@ -1,0 +1,87 @@
+<!-- =====================================================
+  结果（Results）写作指引
+  =====================================================
+  结构（与方法对应）：
+  
+  1. Study population characteristics（对应 Table 1）
+  2. Primary analyses（对应 Table 2）
+  3. Subgroup / stratified analyses（对应 Table 3）
+  4. Sensitivity analyses（对应补充表格）
+  
+  写作原则：
+  - 客观描述结果，不解释、不讨论
+  - 每段先给出核心发现，再报告具体数值
+  - 所有结果必须与图表对应（"as shown in Table 1" / "Figure 2"）
+  - 报告效应量时附带95% CI 和 P值
+===================================================== -->
+
+```{r}
+#| include: FALSE
+source("format_table.R")
+```
+
+## Results
+
+### Characteristics of the study population
+
+<!-- 
+  写3-4句：
+  1. 总样本量和排除流程（引用和参考 Figure 1 流程图）
+  2. 基本特征概述（年龄、性别等关键人口学变量）
+  3. 核心暴露和结局变量的分布
+  4. 表1中突出的特征（如性别差异、组间差异等）
+-->
+
+```{r}
+# 插入 Table 1: 基线特征表
+# 提示：编辑 tables/table1.md 中的内容
+style_table("tables/table1.md")
+```
+
+### Primary analyses
+
+<!-- 
+  写3-5句：
+  1. 暴露与结局的主要关联结果
+  2. 连续量表的效应量（β/β_std + 95% CI + P值）
+  3. 分类量表的效应量（OR/HR + 95% CI + P值）
+  4. 强调核心发现中的关键效应量或趋势
+-->
+
+```{r}
+# 插入 Table 2: 主分析结果表
+style_table("tables/table2.md")
+```
+
+<!-- 
+  可选：如果有关键图表，在此插入
+  ![Figure 2: 核心关联的可视化图](figures/figure2.png)
+-->
+
+### Subgroup / stratified analyses
+
+<!-- 
+  写3-4句：
+  1. 分层分析的目的
+  2. 分层变量的选择理由
+  3. 各层结果是否一致？是否存在交互作用？
+  4. 引用 Table 3 或 Figure 3
+-->
+
+```{r}
+# 插入 Table 3: 分层/亚组分析结果表
+style_table("tables/table3.md")
+```
+
+<!-- 
+  如果使用分位数回归、森林图等高级分析：
+  ![Figure 3: 分层分析/交互作用森林图](figures/figure3.png)
+-->
+
+### Sensitivity analyses
+
+<!-- 
+  写2-3句：
+  1. 做了哪些敏感性分析？改变哪些假设？
+  2. 结果是否稳健？
+-->

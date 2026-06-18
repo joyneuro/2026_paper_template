@@ -1,0 +1,24 @@
+# Quarto / R / LaTeX 输出
+_book/ _manuscript/ _freeze/ .quarto/
+*.html *.docx *.epub *.pdf
+!ref.docx
+*.embed.ipynb *.out.ipynb
+site_libs/ index_files/
+
+# LaTeX
+*.aux *.bbl *.blg *.log *.out *.toc *.synctex.gz *.xdv *.bcf
+
+# R
+.Rproj.user .Rhistory .RData .Renviron *.Rproj
+
+# 数据（保留 raw 的描述文件，排除大数据文件）
+01_data/processed/*.rds
+01_data/raw/*.csv
+01_data/raw/*.zip
+01_data/raw/*.rds
+
+# 系统
+.DS_Store Thumbs.db Desktop.ini *.swp *~ __pycache__/
+
+# 工具输出
+review_diff_*.html

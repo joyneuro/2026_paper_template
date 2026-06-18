@@ -1,0 +1,67 @@
+affiliations:
+  - id: tjcu_xinxi
+    name: School of Information Engineering, Tianjin University of Commerce, Tianjin, China
+  - id: tjcu_lixueyuan
+    name: School of College, Tianjin University of Commerce, Tianjin, China
+  - id: tmu
+    name: Department of Radiology and Tianjin Key Laboratory of Functional Imaging, Tianjin Medical University General Hospital, Tianjin, China
+
+authors:
+  Qiaojun Li: # 李俏俊 老师
+    affiliation_ids:
+      - tjcu_xinxi
+    corresponding: true
+    roles:
+      - "designed the study"
+      - "wrote the manuscript"
+  Jiayuan Xu: # 徐佳圆 老师
+    affiliation_ids:
+      - tmu
+    corresponding: true
+    roles:
+      - "designed the study"
+  Menyao Sun: # 孙梦瑶 学生
+    affiliation_ids:
+      - tjcu_xinxi
+    roles:
+      - "analysed the data"
+  Linbo Li: # 李林波 学生
+    affiliation_ids:
+      - tjcu_xinxi
+    roles:
+      - "analysed the data"
+  Pang Zhen:  # 庞珍 学生
+    affiliation_ids:
+      - tjcu_lixueyuan
+    roles:
+      - "analysed the data"
+  Yansong Lu:  # 芦岩松 学生
+    affiliation_ids:
+      - tjcu_lixueyuan
+    roles:
+      - "analysed the data"
+  Yanbin Wu:  # 吴彦彬 学生
+    affiliation_ids:
+      - tjcu_xinxi
+    roles:
+      - "analysed the data"
+  Hongbei Li:  # 李泓蓓 学生
+    affiliation_ids:
+      - tjcu_xinxi
+    roles:
+      - "analysed the data"
+  Xiaobing Zhu:  # 朱晓冰 学生
+    affiliation_ids:
+      - tjcu_lixueyuan
+    roles:
+      - "analysed the data"
+  Jia Huang:  # 黄嘉 老师
+    affiliation_ids:
+      - tjcu_xinxi
+    roles:
+      - "analysed the data"
+  Bin Yu:  # 尉斌 老师
+    affiliation_ids:
+      - tjcu_xinxi
+    roles:
+      - "analysed the data"

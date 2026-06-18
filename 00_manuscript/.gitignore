@@ -1,0 +1,73 @@
+# ============================
+# Quarto 编译输出
+# ============================
+/.quarto/
+_book/
+_bookdown_files/
+_quarto_cache/
+_manuscript/
+_freeze/
+*.html
+*.docx
+*.epub
+*.pdf
+!ref.docx
+**/*.quarto_ipynb
+*.embed.ipynb
+*.out.ipynb
+site_libs/
+index_files/
+
+# ============================
+# review_diff.py 生成的报告
+# ============================
+review_diff_*.html
+
+# ============================
+# LaTeX 编译中间文件
+# ============================
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.xdv
+*.run.xml
+*.bcf
+*.nav
+*.snm
+*.vrb
+
+# ============================
+# R / RStudio
+# ============================
+.Rproj.user
+.Rhistory
+.RData
+.Renviron
+*.Rproj
+.Renviron.*
+
+# ============================
+# 系统文件
+# ============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# ============================
+# Python (create_pptx.py 相关内容)
+# ============================
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/

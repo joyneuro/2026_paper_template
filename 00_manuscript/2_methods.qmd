@@ -1,0 +1,135 @@
+<!-- =====================================================
+  方法（Materials & Methods）写作指引
+  =====================================================
+  结构（按标准流行病学论文格式）：
+  
+  1. Study design and participants
+  2. [暴露/核心变量] measurement
+  3. [结局/主要指标] measurement
+  4. Covariates
+  5. Statistical analyses
+  6. (可选) Sensitivity analyses
+  
+  ABCD 数据要点：
+  - 多中心设计（21个站点）：需说明如何控制中心效应
+  - 多波次纵向设计：基线（2-3年级）、2年随访、4年随访
+  - 样本量：基线约11,800名青少年（9-10岁）
+  - 关键数据域：结构/功能MRI、认知测试、心理健康、家庭环境、
+    屏幕时间、睡眠、膳食等
+  - 引用：描述ABCD设计时需要引用原始协议文章 [@abcd_protocol]
+  
+  UKB 数据要点：
+  - 大规模前瞻性队列：2006-2010年基线招募约500,000人
+  - 影像子队列：2014年起约50,000人完成多模态影像（脑/心脏/腹部）
+  - 数据类型：问卷、体格检查、生物样本、遗传数据、影像、健康记录链接
+  - 引用：描述UKB设计时引用原始文章 [@ukb_protocol]
+  - 知情同意：所有参与者签署书面知情同意书，研究经伦理委员会批准
+  
+  写作建议：
+  - 每段以粗体 sub-heading 开头，结构清晰
+  - 统计方法段需明确：模型类型、调整变量、效应量指标、显著性水平
+  - 如果有多重比较校正，说明方法（Bonferroni/FDR等）
+===================================================== -->
+
+<!-- 
+  提示：在方法段的适当位置引用参考文献
+  格式: [@key] -> 生成上标引用
+  格式: [@key1; @key2] -> 多篇同时引用
+-->
+
+## Materials & methods
+
+### Study design and participants
+
+<!-- 
+  写3-5句：
+  - 数据来源（ABCD/UKB）和设计类型（横断面/纵向/病例对照等）
+  - 样本量及招募时期
+  - 伦理批准和知情同意
+  - 适用的纳入/排除标准概述
+
+  ABCD示例：
+  "Data were obtained from the Adolescent Brain Cognitive Development (ABCD) Study,
+  a multisite, longitudinal study that recruited 11,875 children aged 9-10 years
+  from 21 research sites across the United States between 2016 and 2018 [@abcd_protocol].
+  The study was approved by the institutional review board at each participating site,
+  and all parents/guardians provided written informed consent..."
+  
+  UKB示例：
+  "The UK Biobank (UKB) is a large-scale prospective cohort study that recruited
+  more than 500,000 UK residents aged 40-69 years between 2006 and 2010 [@ukb_protocol].
+  A subset of participants subsequently took part in the imaging enhancement study
+  from 2014 onwards, forming an imaging sub-cohort of approximately 50,000 individuals [@ukb_imaging].
+  The study was approved by the North West Multi-centre Research Ethics Committee..."
+-->
+
+### Exposure measurement
+
+<!-- 
+  写3-5句：
+  - 暴露/核心自变量的测量方法
+  - 如果是问卷/量表：说明条目数、评分范围、信效度
+  - 如果是影像/生物标志物：说明采集参数、处理流程
+  - 如果是衍生的评分/指标：说明构建方法
+-->
+
+### Outcome measurement
+
+<!-- 
+  写2-4句：
+  - 结局/因变量的测量方法
+  - 如果是连续变量：说明单位、方向
+  - 如果是分类变量：说明切点或定义标准
+-->
+
+### Covariates
+
+<!-- 
+  写2-3句：
+  - 调整了哪些混杂因素？为什么选择这些变量？
+  - 分类变量的编码方式
+-->
+
+### Eligibility criteria
+
+<!-- 
+  写2-3句（可用流程图辅助说明）：
+  - 详细的纳入/排除标准
+  - 每个排除标准剔除的人数（参见 Figure 1 流程图）
+-->
+
+### Statistical analyses
+
+<!-- 
+  写5-8句，这是方法中最关键的部分：
+  
+  1. 描述性统计：
+     - 连续变量：mean (SD) 或 median (IQR)
+     - 分类变量：n (%)
+     - 组间比较方法（t检验/卡方/非参数等）
+  
+  2. 主分析：
+     - 模型类型（线性/逻辑/混合效应/Cox等）
+     - 暴露和结局的编码方式
+     - 效应量表达（β/OR/HR 及 95% CI）
+     - 有哪些调整模型？
+  
+  3. 分层/亚组分析（如果有）：
+     - 按什么变量分层？为什么？
+  
+  4. 敏感性分析（如果有）：
+     - 缺失数据处理方法（完整病例分析/多重插补等）
+     - 调整方案变化
+     - 排除特殊人群
+-->
+
+<!-- 
+  示例统计方法段落：
+  "All analyses were performed in R version [X.X.X] (R Foundation for Statistical
+  Computing, Vienna, Austria)...."
+-->
+
+**Sex stratification and interaction.** <!-- 如果涉及性别/年龄等交互作用分析 -->
+
+**Sensitivity analyses.** <!-- 敏感性分析 -->
+

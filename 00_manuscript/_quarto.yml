@@ -1,0 +1,53 @@
+# =====================================================
+# Quarto 论文模板 — 全局配置文件
+# 适用数据：ABCD（青少年脑认知发育） / UK Biobank
+# 输出格式：HTML / DOCX / PDF / JATS XML
+# =====================================================
+
+project:
+  type: manuscript
+
+manuscript:
+  article: index.qmd
+
+format:
+  # ---- HTML 输出 ----
+  html:
+    csl: https://www.zotero.org/styles/nature
+    comments:
+      hypothesis: false
+
+  # ---- Word (DOCX) 输出 ----
+  # 提示：修改 docx 字体/行距时，不要直接改 ref.docx，
+  #       应新建一个 .qmd 用 `quarto pandoc -o ref.docx` 生成
+  docx:
+    toc: false
+    reference-doc: ref.docx
+    csl: https://www.zotero.org/styles/nature
+    # 其他常用期刊 CSL（取消注释即可切换）：
+    # csl: https://www.zotero.org/styles/jama
+    # csl: https://www.zotero.org/styles/molecular-psychiatry
+    # csl: https://www.zotero.org/styles/brain
+    # csl: https://www.zotero.org/styles/american-medical-association
+
+  # ---- PDF 输出 ----
+  # 注意：PDF 输出需要 LaTeX 环境（TinyTeX / MiKTeX / TeX Live）
+  # 如果需要中文支持，请确保已安装 ctex 宏包
+  pdf:
+    csl: https://www.zotero.org/styles/jama
+    # 中文 PDF 需要以下配置（取消注释即可启用）：
+    # documentclass: ctexart
+    # papersize: a4
+    # geometry:
+    #   - margin=1in
+    # mainfont: Times New Roman
+    # sansfont: Arial
+    # monofont: Courier New
+
+  # ---- JATS XML（用于期刊在线投稿）----
+  jats: default
+
+# ---- 执行配置 ----
+execute:
+  freeze: true         # true = 缓存 R 代码结果，不重复执行
+                       # 如需重新运行分析：quarto render --no-freeze

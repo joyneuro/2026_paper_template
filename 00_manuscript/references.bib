@@ -1,0 +1,106 @@
+% =====================================================
+% 参考文献库 V0.9
+% =====================================================
+% 本文件使用 BibTeX 格式，支持从Google scholar / Zotero / EndNote 导出。
+%
+% 使用方法：
+% 1. 在对应工具中导出 .bib 文件
+% 2. 将条目粘贴到此文件中
+% 3. 在正文中用 [@key] 引用
+%
+% 常用引用格式：
+% [@key]           -> (Author, Year)
+% [@key1; @key2]   -> 多篇并列
+% [@key, p. 123]   -> 指定页码
+% [-@key]          -> 省略作者名（仅显示年份）
+% =====================================================
+
+% =====================================================
+% 示例条目（请替换为你实际引用的文献）
+% 以下条目覆盖常用文献类型：
+% - article:   期刊论文
+% - book:      专著
+% - incollection: 书籍章节
+% - proceedings: 会议论文
+%
+% 每个条目说明：
+% - key: 引用的唯一标识符（建议格式：第一作者姓氏+年份）
+% - title: 文章标题
+% - author: 作者（多个作者用 "and" 连接）
+% - journal: 期刊名
+% - year: 年份
+% - volume / number / pages: 卷/期/页码
+% - doi: 数字对象标识符（推荐保留，便于链接）
+% =====================================================
+
+% ==================== ABCD 相关示例 ====================
+
+@article{abcd_protocol_example,
+  author    = {Casey, B. J. and Cannonier, T. and Conley, M. I. and others},
+  title     = {The Adolescent Brain Cognitive Development (ABCD) study: Imaging acquisition across 21 sites},
+  journal   = {Developmental Cognitive Neuroscience},
+  year      = {2018},
+  volume    = {32},
+  pages     = {43--54},
+  doi       = {10.1016/j.dcn.2018.03.001}
+}
+
+% ==================== UKB 相关示例 ====================
+
+@article{ukb_protocol_example,
+  author    = {Sudlow, C. and Gallacher, J. and Allen, N. and others},
+  title     = {UK Biobank: An open access resource for identifying the causes of a wide range of complex diseases of middle and old age},
+  journal   = {PLoS Medicine},
+  year      = {2015},
+  volume    = {12},
+  number    = {3},
+  pages     = {e1001779},
+  doi       = {10.1371/journal.pmed.1001779}
+}
+
+% ==================== 普通期刊论文模板 ====================
+
+@article{example_article,
+  author    = {Lastname, Firstname and Lastname2, Firstname2},
+  title     = {Title of the Article},
+  journal   = {Journal Name},
+  year      = {2024},
+  volume    = {10},
+  number    = {5},
+  pages     = {100--110},
+  doi       = {10.xxxx/xxxxx}
+}
+
+% ==================== 书籍模板 ====================
+
+@book{example_book,
+  author    = {Author, A.},
+  title     = {Book Title},
+  publisher = {Publisher Name},
+  year      = {2023},
+  address   = {City, Country},
+  edition   = {2nd}
+}
+
+% ==================== 书籍章节模板 ====================
+
+@incollection{example_chapter,
+  author    = {Author, A.},
+  title     = {Chapter Title},
+  booktitle = {Book Title},
+  publisher = {Publisher},
+  year      = {2024},
+  editor    = {Editor, E.},
+  pages     = {50--70}
+}
+
+% ==================== 会议论文模板 ====================
+
+@inproceedings{example_conf,
+  author    = {Author, A. and Author, B.},
+  title     = {Conference Paper Title},
+  booktitle = {Proceedings of the [Conference Name]},
+  year      = {2024},
+  pages     = {200--210},
+  doi       = {10.xxxx/xxxxx}
+}

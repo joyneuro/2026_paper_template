@@ -1,0 +1,30 @@
+# =====================================================
+# Git 属性配置 — 确保 .qmd 文件 diff 准确
+# =====================================================
+
+# Quarto / R Markdown 文件用文本方式 diff
+*.qmd     diff=markdown
+*.rmd     diff=markdown
+
+# 图片不做 diff
+*.png     -diff
+*.jpg     -diff
+*.jpeg    -diff
+*.gif     -diff
+*.svg     -diff
+
+# Word 文档不做 diff
+*.docx    -diff
+*.pptx    -diff
+
+# BibTeX / YAML
+*.bib     text
+*.yml     text
+*.yaml    text
+
+# R 脚本
+*.R       text
+*.r       text
+
+# 统一行尾为 LF（避免 Windows/Mac 换行符导致无意义 diff）
+*          text=auto

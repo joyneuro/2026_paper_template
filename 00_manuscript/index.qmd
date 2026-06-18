@@ -1,0 +1,217 @@
+---
+# 论文标题：修改此处
+title: "Your Manuscript Title Here"
+author-list:
+  - Qiaojun Li
+  - Menyao Sun
+  - Linbo Li
+  - Xiaobing Zhu
+  - Yanbin Wu
+  - Jiayuan Xu
+# 作者列表（按顺序）
+# 注意：每个名字必须与 authors.yml 中的 key 完全一致
+
+# 引用作者数据库
+bibliography: authors.yml
+---
+
+<!--
+================================================================
+  论文主入口文件 — index.qmd （不要修改名称）
+  ================================================================
+  本文件是整个论文的组装中心，负责：
+  1. 定义论文元数据（标题、作者列表）
+  2. 引用 authors.yml 中的作者详情
+  3. 通过 {{< include ... >}} 引入各章节
+  4. 自动生成 Author contributions 声明
+
+  使用方法：
+  - 修改 title 为你的论文标题
+  - 修改 author-list 按顺序列出作者（需与 authors.yml 中一致）
+  - 各章节内容在对应的 0_abstract.qmd ~ 6_acknowledgments.qmd 中编写
+  - 不要在此文件正文区写章节内容
+================================================================ -->
+
+```{r}
+#| include: FALSE
+# 加载自定义表格格式化函数
+source("format_table.R")
+```
+
+## Authors {.unnumbered}
+
+<!-- 自动生成作者行、单位、通讯作者信息 -->
+```{r}
+#| echo: false
+#| results: asis
+#| warning: false
+
+# 从文档的YAML frontmatter获取作者列表
+current_author_list <- rmarkdown::metadata$`author-list`
+
+# 读取作者数据库
+authors_yml <- suppressWarnings(yaml::read_yaml("authors.yml"))
+authors_db <- authors_yml$authors
+affiliations_db <- authors_yml$affiliations
+
+# 构建单位 id -> 单位名称映射
+affiliation_name_map <- setNames(
+  vapply(affiliations_db, function(x) x$name, character(1)),
+  vapply(affiliations_db, function(x) x$id, character(1))
+)
+
+# 检查作者是否都存在
+missing_authors <- setdiff(current_author_list, names(authors_db))
+if (length(missing_authors) > 0) {
+  stop(paste("authors.yml 中缺少作者:", paste(missing_authors, collapse = ", ")))
+}
+
+# 按照 author-list 顺序提取作者信息
+authors_info <- authors_db[current_author_list]
+
+# 获取所有出现过的单位 id，并映射为单位名称
+all_affiliation_ids <- unique(unlist(lapply(authors_info, function(x) x$affiliation_ids)))
+missing_aff_ids <- setdiff(all_affiliation_ids, names(affiliation_name_map))
+if (length(missing_aff_ids) > 0) {
+  stop(paste("authors.yml 的 affiliations 中缺少 id:", paste(missing_aff_ids, collapse = ", ")))
+}
+
+all_affiliations <- affiliation_name_map[all_affiliation_ids]
+aff_map <- setNames(seq_along(all_affiliations), all_affiliation_ids)
+
+# 生成作者字符串
+authors_parts <- lapply(current_author_list, function(name) {
+  author <- authors_info[[name]]
+  aff_idx <- aff_map[author$affiliation_ids]
+
+  marks <- as.character(aff_idx)
+  if (!is.null(author$roles) && "equal-contributing" %in% author$roles) marks <- c(marks, "#")
+  if (isTRUE(author$corresponding)) marks <- c(marks, "\\*")
+  mark_str <- if (length(marks) > 0) paste0("^", paste(marks, collapse = ","), "^") else ""
+
+  paste0(name, mark_str)
+})
+authors_text <- paste(authors_parts, collapse = ", ")
+
+# 生成单位字符串
+affiliations_parts <- lapply(seq_along(all_affiliations), function(i) {
+  paste0("^", i, "^ ", all_affiliations[i], "  ")
+})
+affiliations_text <- paste(unlist(affiliations_parts), collapse = "\n")
+
+# 生成脚注
+footnotes <- c()
+if (any(sapply(authors_info, function(x) !is.null(x$roles) && "equal-contributing" %in% x$roles))) {
+  footnotes <- c(footnotes, "^#^ Equal contribution  ")
+}
+corresponding_authors <- Filter(function(x) isTRUE(x$corresponding) && !is.null(x$email), authors_info)
+if (length(corresponding_authors) > 0) {
+  corresponding_emails <- vapply(corresponding_authors, function(x) x$email, character(1))
+  footnotes <- c(footnotes, paste0("^\\*^ Correspondence: ", paste(corresponding_emails, collapse = "; "), "  "))
+}
+footnotes_text <- paste(footnotes, collapse = "\n")
+
+output <- paste(authors_text, "", affiliations_text, "", footnotes_text, sep = "\n\n")
+knitr::asis_output(output)
+```
+
+<!-- =====================================================
+  正文：通过 include 引入各章节
+  提示：各章节内容在对应的 .qmd 文件中编写
+===================================================== -->
+{{< include 0_abstract.qmd >}}
+
+{{< include 1_introduction.qmd >}}
+
+{{< include 2_methods.qmd >}}
+
+{{< include 3_results.qmd >}}
+
+{{< include 4_discussion.qmd >}}
+
+{{< include 5_conclusion.qmd >}}
+
+{{< include 6_acknowledgments.qmd >}}
+
+<!-- =====================================================
+  Author contributions（作者贡献声明）
+  自动根据 authors.yml 中的 roles 生成
+===================================================== -->
+## Author contributions {.unnumbered}
+
+```{r}
+#| echo: false
+#| results: asis
+#| warning: false
+
+current_author_list <- rmarkdown::metadata$`author-list`
+authors_yml <- suppressWarnings(yaml::read_yaml("authors.yml"))
+authors_db <- authors_yml$authors
+
+to_initials <- function(full_name) {
+  parts <- strsplit(trimws(full_name), "\\s+")[[1]]
+  parts <- parts[nzchar(parts)]
+  initials <- toupper(substr(parts, 1, 1))
+  paste0(paste(initials, collapse = "."), ".")
+}
+
+join_authors <- function(x) {
+  if (length(x) == 0) return("")
+  if (length(x) == 1) return(x)
+  if (length(x) == 2) return(paste(x, collapse = " and "))
+  paste0(paste(x[-length(x)], collapse = ", "), " and ", x[length(x)])
+}
+
+# 角色-行为映射表
+# 提示：如需新增角色，在此添加映射即可
+role_sentence <- function(role_label) {
+  role_map <- c(
+    "conceptualization" = "designed the study",
+    "writing - original draft" = "wrote the manuscript",
+    "writing – original draft" = "wrote the manuscript",
+    "writing - review & editing" = "reviewed and edited the manuscript",
+    "methodology" = "developed the methodology",
+    "formal analysis" = "analysed the data",
+    "investigation" = "acquired the data",
+    "data curation" = "curated the data",
+    "visualization" = "created the figures and tables",
+    "supervision" = "supervised the study",
+    "project administration" = "administered the project",
+    "funding acquisition" = "acquired funding"
+  )
+
+  key <- tolower(trimws(role_label))
+  if (!is.na(role_map[key])) {
+    role_map[key]
+  } else {
+    paste0("contributed to ", role_label)
+  }
+}
+
+author_initials <- setNames(vapply(current_author_list, to_initials, character(1)), current_author_list)
+
+role_to_authors <- list()
+for (name in current_author_list) {
+  roles <- authors_db[[name]]$roles
+  if (is.null(roles) || length(roles) == 0) next
+
+  for (r in roles) {
+    role_to_authors[[r]] <- c(role_to_authors[[r]], author_initials[[name]])
+  }
+}
+
+sentences <- c()
+for (r in names(role_to_authors)) {
+  people <- unique(role_to_authors[[r]])
+  sentences <- c(sentences, paste0(join_authors(people), " ", role_sentence(r), "."))
+}
+
+if (length(current_author_list) > 0) {
+  all_initials <- unname(author_initials[current_author_list])
+  sentences <- c(sentences, paste0(join_authors(all_initials), " critically reviewed the manuscript."))
+}
+
+if (length(sentences) > 0) {
+  knitr::asis_output(paste(sentences, collapse = " "))
+}
+```
